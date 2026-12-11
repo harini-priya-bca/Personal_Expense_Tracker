@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Expense Report</title>
+    <link rel="stylesheet" href="{% static 'expenses/style.css' %}">
+</head>
+<body>
+
+    <h1>Monthly Expense Report</h1>
+
+    <form method="GET">
+        <label>Select Month:</label>
+        <input type="month" name="month" value="{{ month }}">
+        <button type="submit">View Report</button>
+    </form>
+
+    <h2>Total Expenses: ₹{{ monthly_total }}</h2>
+
+    <h2>Expense Details</h2>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+        </tr>
+
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.title }}</td>
+            <td>₹{{ expense.amount }}</td>
+            <td>{{ expense.category }}</td>
+            <td>{{ expense.date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No expenses found for this month.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="/">Back to Home</a></p>
+
+</body>
+</html>

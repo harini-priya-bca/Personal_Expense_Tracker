@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <link rel="stylesheet" href="{% static 'expenses/style.css' %}">
+</head>
+<body class="login-page">
+
+    <form method="POST" class="login-form">
+        {% csrf_token %}
+
+        <h2>Create Account</h2>
+        <p style="color: #666; text-align: center;">
+           Create your account to manage your expenses.
+        </p>
+{% if form.errors %}
+    <div style="color: red;">
+        {{ form.errors }}
+    </div>
+{% endif %}
+<p>Email Address:</p>
+<input type="email" name="email" placeholder="Enter your email address" required>
+{{ form.as_p }}
+<p style="font-size: 13px; color: #666;">
+    Please choose a strong password that you can remember.
+</p>
+        <button type="submit">Register</button>
+
+        <p>Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+    </form>
+
+</body>
+</html>

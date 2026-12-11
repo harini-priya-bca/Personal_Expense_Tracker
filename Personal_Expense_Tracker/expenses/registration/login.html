@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Personal Expense Tracker</title>
+</head>
+<body>
+
+    <h1>Personal Expense Tracker</h1>
+    <h2>Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>Username:</p>
+        {{ form.username }}
+
+        <p>Password:</p>
+        {{ form.password }}
+
+        <button type="submit">Login</button>
+    </form>
+
+</body>
+</html>

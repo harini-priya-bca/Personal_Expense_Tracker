@@ -1,0 +1,537 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #263b5e;
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+    color: #666;
+}
+
+h2 {
+    color: #263b5e;
+    margin-top: 35px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #263b5e;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #eef2f7;
+}
+.dashboard {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    flex: 1;
+    min-width: 180px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    color: #263b5e;
+}
+
+.card h2 {
+    color: #218838;
+    font-size: 28px;
+}
+/* Professional Dashboard Styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #333;
+    margin: 20px;
+}
+
+h1 {
+    color: #243b64;
+    text-align: center;
+}
+
+h2 {
+    color: #344b70;
+    margin-top: 30px;
+}
+
+h3 {
+    color: #405779;
+}
+
+button {
+    background-color: #3157a4;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #203d78;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 15px;
+}
+
+th {
+    background-color: #3157a4;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #eef2fa;
+}
+/* Dashboard Cards */
+
+.dashboard {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    color: #3157a4;
+    font-size: 20px;
+}
+
+.card h2 {
+    color: #222;
+    font-size: 26px;
+}
+/* Form Styling */
+
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin: 6px;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3157a4;
+    box-shadow: 0 0 5px rgba(49, 87, 164, 0.3);
+}
+
+form {
+    margin: 15px 0;
+}
+/* Dashboard Card Hover Effect */
+
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+button {
+    transition: background-color 0.3s;
+}
+/* Footer Styling */
+
+footer {
+    background-color: #243b64;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    border-radius: 8px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+/* Budget Page Design */
+
+.budget-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.budget-container h1,
+.budget-container h2 {
+    color: #243b64;
+}
+
+.budget-container progress {
+    width: 100%;
+    height: 25px;
+}
+/* Budget Summary Design */
+
+.budget-container h2 {
+    margin-top: 25px;
+    color: #243b64;
+}
+
+.budget-container h3 {
+    color: #365b9d;
+}
+
+.budget-container progress {
+    width: 100%;
+    height: 25px;
+    accent-color: #356ac3;
+    border-radius: 10px;
+}
+/* Budget Form Styling */
+
+.budget-container form {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f4f6fb;
+    border-radius: 10px;
+}
+
+.budget-container button {
+    background: #356ac3;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.budget-container button:hover {
+    background: #243b64;
+}
+/* Saved Budget Table */
+
+.budget-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+.budget-container th {
+    background: #243b64;
+    color: white;
+    padding: 12px;
+}
+
+.budget-container td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.budget-container tr:hover {
+    background: #f0f4fa;
+}
+/* Budget Page Text Styling */
+
+.budget-container p {
+    font-size: 16px;
+    margin: 12px 0;
+    color: #444;
+}
+
+.budget-container a {
+    color: #356ac3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.budget-container a:hover {
+    text-decoration: underline;
+}
+/* Back to Dashboard Button */
+
+.budget-container a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #243b64;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.budget-container a:hover {
+    background: #356ac3;
+}
+/* Budget Summary Card */
+
+.budget-container progress {
+    display: block;
+    margin: 15px 0;
+}
+
+.budget-container h3 {
+    margin-bottom: 10px;
+}
+
+.budget-container table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+/* Dashboard Heading */
+
+h1 {
+    text-align: center;
+    color: #243b64;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+/* Dashboard Card Improvements */
+
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: stretch;
+    margin: 25px auto;
+    max-width: 1200px;
+}
+
+.dashboard-cards > div {
+    flex: 1 1 200px;
+    max-width: 260px;
+    min-width: 200px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+/* Dashboard Card Headings */
+
+.dashboard-cards h3 {
+    color: #243b64;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.dashboard-cards p {
+    color: #356ac3;
+    font-size: 24px;
+    font-weight: bold;
+}
+/* Dashboard Card Hover Effect */
+
+.dashboard-cards > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+/* Dashboard Table Styling */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 10px;
+}
+
+table th {
+    background: #243b64;
+    color: white;
+    padding: 12px;
+}
+
+table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+/* Dashboard Buttons */
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #356ac3;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #243b64;
+    transition: 0.3s;
+}
+button {
+    margin: 5px;
+    min-width: 100px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+button:active {
+    transform: scale(0.95);
+}
+/* Search and Filter Styling */
+
+form {
+    margin: 15px 0;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin: 5px;
+}
+/* Search and Filter Button Spacing */
+
+form button {
+    margin: 5px;
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+.dashboard-cards h2 {
+    color: #243b64;
+}
+
+h2 {
+    text-align: center;
+    color: #243b64;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+/* Login Page Design */
+
+.login-page {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.login-form {
+    background: white;
+    padding: 35px;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.login-form p {
+    font-weight: bold;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.login-form button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.login-form button:hover {
+    background: #4c5bd4;
+    transform: scale(1.02);
+    transition: 0.3s;
+}
+.login-page h1,
+.login-page h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.login-form input:focus {
+    outline: none;
+    border: 2px solid #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.4);
+}
+.login-form {
+    transition: box-shadow 0.3s ease;
+}
+
+.login-form:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+@media (max-width: 480px) {
+    .login-form {
+        width: 85%;
+        padding: 25px;
+    }
+
+    .login-page h1 {
+        font-size: 24px;
+    }
+}

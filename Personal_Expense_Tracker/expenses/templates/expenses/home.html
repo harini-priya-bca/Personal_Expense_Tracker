@@ -1,0 +1,377 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Expense Tracker</title>
+
+    <link rel="stylesheet" href="{% static 'expenses/style.css' %}">
+</head>
+<body>
+
+    <h1>My Personal Expense Tracker</h1>
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+    <p>Welcome! Track your daily expenses easily.</p>
+    <h2>Financial Overview</h2>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Income</h3>
+        <p>₹{{ total_income }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Expenses</h3>
+        <p>₹{{ total_expenses }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Balance</h3>
+        <p>₹{{ balance }}</p>
+    </div>
+
+</div>
+
+<h2>{{ current_month }}</h2>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Monthly Income</h3>
+        <p>₹{{ monthly_income_total }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Monthly Expenses</h3>
+        <p>₹{{ monthly_expense_total }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Monthly Balance</h3>
+        <p>₹{{ monthly_balance }}</p>
+    </div>
+
+</div>
+</div>
+<h2>Recent Transactions</h2>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+    </tr>
+
+    {% for transaction in recent_transactions %}
+    <tr>
+        <td>{{ transaction.title }}</td>
+        <td>₹{{ transaction.amount }}</td>
+        <td>{{ transaction.category }}</td>
+        <td>{{ transaction.date }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No recent transactions found.</td>
+    </tr>
+    {% endfor %}
+</table>
+    <h2>My Expenses</h2>
+    
+    <form method="GET">
+    <input type="text" name="search" placeholder="Search expenses by title">
+    <button type="submit">Search</button>
+</form>
+    <form method="GET">
+    <input type="text" name="category" placeholder="Enter category">
+    <button type="submit">Filter</button>
+</form>
+    <form method="GET">
+    <input type="date" name="date">
+    <button type="submit">Filter by Date</button>
+</form>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.title }}</td>
+            <td>₹{{ expense.amount }}</td>
+            <td>{{ expense.category }}</td>
+            <td>{{ expense.date }}</td>
+            <td>
+    <a href="{% url 'edit_expense' expense.id %}">Edit</a>
+    <a href="{% url 'delete_expense' expense.id %}">Delete</a>
+</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No expenses added yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+<h2>Income Records</h2>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Source</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for income in incomes %}
+    <tr>
+        <td>{{ income.title }}</td>
+        <td>₹{{ income.amount }}</td>
+        <td>{{ income.source }}</td>
+        <td>{{ income.date }}</td>
+        <td>
+            <a href="{% url 'edit_income' income.id %}">Edit</a>
+
+            <a href="{% url 'delete_income' income.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No income added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+<h2>Add New Expense</h2>
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: red;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST" action="{% url 'add_expense' %}">
+    {% csrf_token %}
+    {{ expense_form.as_p }}
+    <button type="submit">Add Expense</button>
+</form>
+
+<h2>Add New Income</h2>
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: red;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST" action="{% url 'add_income' %}">
+    {% csrf_token %}
+    {{ income_form.as_p }}
+    <button type="submit">Add Income</button>
+</form>
+<p><a href="{% url 'monthly_report' %}">View Monthly Expense Report</a></p>
+<h2>Expense Category Chart</h2>
+
+<canvas id="expenseChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const labels = {{ chart_labels|safe }};
+    const values = {{ chart_values|safe }};
+
+    new Chart(document.getElementById('expenseChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Expense Amount (₹)',
+            data: values
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Amount (₹)'
+                }
+            },
+            x: {
+                title: {
+                    display: true,
+                    text: 'Expense Category'
+                }
+            }
+        }
+    }
+});
+</script>
+<p>
+    <a href="{% url 'budget_page' %}">Set Monthly Budget</a>
+</p>
+<h2>Download Expense Report</h2>
+
+<p>
+    <a href="{% url 'download_pdf' %}">
+        Download Expense Report as PDF
+    </a>
+</p>
+<h2>Download Income Report</h2>
+
+<p>
+    <a href="{% url 'download_income_pdf' %}">
+        Download Income Report as PDF
+    </a>
+</p>
+<!-- Your existing chart code above -->
+
+<h2>Income vs Expense Comparison</h2>
+
+<canvas id="comparisonChart" width="400" height="200"></canvas>
+
+<script>
+    const comparisonLabels = {{ comparison_labels|safe }};
+    const comparisonValues = {{ comparison_values|safe }};
+
+    new Chart(document.getElementById('comparisonChart'), {
+        type: 'bar',
+        data: {
+            labels: comparisonLabels,
+            datasets: [{
+                label: 'Amount (₹)',
+                data: comparisonValues
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+<h2>Monthly Income Chart</h2>
+
+<canvas id="incomeChart" width="400" height="200"></canvas>
+
+<script>
+    const incomeLabels = {{ monthly_income_labels|safe }};
+    const incomeValues = {{ monthly_income_values|safe }};
+
+    new Chart(document.getElementById('incomeChart'), {
+        type: 'bar',
+        data: {
+            labels: incomeLabels,
+            datasets: [{
+                label: 'Monthly Income (₹)',
+                data: incomeValues
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+<h2>Monthly Income vs Expense Trend</h2>
+
+<canvas id="monthlyTrendChart" width="400" height="200"></canvas>
+
+<script>
+    const trendIncomeLabels = {{ monthly_income_labels|safe }};
+    const trendIncomeValues = {{ monthly_income_values|safe }};
+    const trendExpenseLabels = {{ monthly_expense_labels|safe }};
+    const trendExpenseValues = {{ monthly_expense_values|safe }};
+
+    const trendLabels = [...new Set([
+        ...trendIncomeLabels,
+        ...trendExpenseLabels
+    ])].sort((a, b) => Number(a) - Number(b));
+
+    const incomeMap = Object.fromEntries(
+        trendIncomeLabels.map((month, i) => [month, trendIncomeValues[i]])
+    );
+
+    const expenseMap = Object.fromEntries(
+        trendExpenseLabels.map((month, i) => [month, trendExpenseValues[i]])
+    );
+
+    new Chart(document.getElementById('monthlyTrendChart'), {
+        type: 'line',
+        data: {
+            labels: trendLabels,
+            datasets: [
+                {
+                    label: 'Monthly Income (₹)',
+                    data: trendLabels.map(month => incomeMap[month] || 0)
+                },
+                {
+                    label: 'Monthly Expenses (₹)',
+                    data: trendLabels.map(month => expenseMap[month] || 0)
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+<h2>Monthly Financial Summary</h2>
+
+<div>
+    <h3>Monthly Income</h3>
+    <p>₹{{ monthly_income_total }}</p>
+
+    <h3>Monthly Expenses</h3>
+    <p>₹{{ monthly_expense_total }}</p>
+
+    <h3>Monthly Savings</h3>
+    <p>₹{{ monthly_savings }}</p>
+
+    <h3>Savings Percentage</h3>
+    <p>{{ savings_percentage|floatformat:2 }}%</p>
+</div>
+<h2>Download Expense Report</h2>
+
+<a href="{% url 'download_expense_excel' %}">
+    <button>Download Expense Excel</button>
+</a>
+<h2>Download Income Report</h2>
+
+<a href="{% url 'download_income_excel' %}">
+    <button>Download Income Excel</button>
+</a>
+<h2>Financial Summary Report</h2>
+
+<a href="{% url 'download_summary_pdf' %}">
+    <button>Download Financial Summary PDF</button>
+</a>
+<h2>Monthly Comparison Report</h2>
+
+<a href="{% url 'monthly_comparison_report' %}">
+    <button>View Monthly Comparison</button>
+</a>
+<footer>
+    <p>© 2026 Personal Expense Tracker</p>
+    <p>Manage your money. Plan your future.</p>
+</footer>
+</body>
+</html>
